@@ -1,0 +1,8 @@
+AuthType Basic
+AuthName "Miles for Smiles UAT"
+AuthUserFile "/home/u268882229/domains/milesforsmiles.cnsptaamanora.org/mfs-uat.htpasswd"
+Require user miles
+
+<IfModule mod_headers.c>
+  Header always set Cache-Control "private, no-store, max-age=0"
+</IfModule>

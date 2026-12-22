@@ -805,13 +805,12 @@ fetch('api.php', { cache: 'no-store' }).then(response => {
   settings = status;
   if (status.turnstileSiteKey) loadTurnstile(status.turnstileSiteKey);
   if (!status.open) {
-    get('availability').textContent = 'Registration is currently closed.';
+    showError('Registration is currently closed.');
     return;
   }
   await restoreDraft();
   get('next').disabled = false;
   if (draftDirty) queueDraft();
-  get('availability').hidden = true;
   get('verification').hidden = false;
   get('payment-live').hidden = false;
   get('submit').disabled = false;
@@ -822,5 +821,5 @@ fetch('api.php', { cache: 'no-store' }).then(response => {
   }
   updateTotal();
 }).catch(() => {
-  get('availability').textContent = 'Registration is unavailable right now. Payments and submissions are disabled.';
+  showError('Registration is unavailable right now. Please try again later.');
 });
