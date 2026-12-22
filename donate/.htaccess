@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header always set Cache-Control "private, no-store, max-age=0"
+  </Files>
+</IfModule>

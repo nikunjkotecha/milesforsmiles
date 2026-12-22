@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Donate | Miles for Smiles</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../form/form.css?v=12">
+  <link rel="stylesheet" href="donate.css?v=1">
+  <script src="donate.js?v=2" defer></script>
+</head>
+<body>
+  <header class="registration-header">
+    <a href="../">← Miles for Smiles</a>
+    <div class="header-logos">
+      <img src="../assets/pta.webp" alt="CNS PTA">
+      <img src="../assets/school.webp" alt="Chatrabhuj Narsee School">
+      <img src="../assets/amanora.svg" alt="Amanora Park Town">
+    </div>
+  </header>
+  <main>
+    <h1>Donate to Miles for Smiles</h1>
+    <section class="notice" aria-label="Support the cause">
+      If you can’t join us on the day or would like to give a little more to the cause, you’re welcome to donate using this form. Your contribution supports our local community.
+    </section>
+    <ol aria-label="Donation steps">
+      <li aria-current="step">Your details</li>
+      <li>Verify email</li>
+      <li>Payment</li>
+    </ol>
+    <p id="status" role="status"></p>
+    <form id="donation" method="post" hidden>
+      <section data-step="0" aria-labelledby="details-heading">
+        <h2 id="details-heading" tabindex="-1">Your details</h2>
+        <div class="grid">
+          <label>Full name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Mobile number <small>Optional, for payment follow-up.</small><input name="phone" type="tel" autocomplete="tel" maxlength="24"></label>
+          <label>Donation amount (₹)<input name="amount" type="text" inputmode="decimal" maxlength="12" pattern="[0-9]{1,9}([.][0-9]{1,2})?" title="Enter an amount such as 500 or 500.50" required></label>
+        </div>
+        <div id="donation-check"></div>
+        <div class="actions"><button type="submit">Send verification code</button></div>
+      </section>
+      <section data-step="1" aria-labelledby="verify-heading" hidden>
+        <h2 id="verify-heading" tabindex="-1">Verify your email</h2>
+        <p>Enter the six-digit code sent to your email. It expires in 10 minutes.</p>
+        <label>Verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button type="submit">Verify and continue</button>
+        </div>
+      </section>
+      <section data-step="2" aria-labelledby="payment-heading" hidden>
+        <h2 id="payment-heading" tabindex="-1">UPI payment</h2>
+        <div class="total"><span>Donation amount</span><strong id="amount-display"></strong></div>
+        <p>Pay to <strong id="payee"></strong></p>
+        <p class="upi-details">UPI ID <strong id="upi"></strong> <button id="copy-upi" class="secondary" type="button">Copy UPI ID</button></p>
+        <img id="qr" alt="Scan this QR code with your UPI app">
+        <label>Payment screenshot (required) <small>Upload a JPG, PNG or WebP up to 4 MB. Crop out unrelated account information.</small><input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <label>UPI transaction reference (optional)<input name="utr" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" autocomplete="off"></label>
+        <label class="check"><input name="privacy" type="checkbox" required><span>I’ve read the <a href="../form/policy.html#privacy" target="_blank" rel="noopener">privacy notice</a>. The event team can use my details and screenshot to acknowledge and reconcile my donation.</span></label>
+        <div class="actions">
+          <button class="secondary" type="button" data-back>Back</button>
+          <button type="submit">Submit donation</button>
+        </div>
+      </section>
+    </form>
+    <section id="acknowledgement" aria-labelledby="ack-heading" hidden>
+      <h2 id="ack-heading" tabindex="-1">Thank you for supporting Miles for Smiles</h2>
+      <p>Donation reference <strong id="donation-reference"></strong></p>
+      <p>We’ve received your donation details.</p>
+      <p id="email-result"></p>
+      <a href="./">Start another donation</a>
+    </section>
+    <noscript><p>Enable JavaScript to use the donation form.</p></noscript>
+  </main>
+  <footer><a href="mailto:milesforsmiles@cnsptaamanora.org">Contact the event team</a></footer>
+</body>
+</html>
