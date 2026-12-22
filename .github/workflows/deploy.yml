@@ -23,18 +23,10 @@ jobs:
       - name: Deploy and verify website files
         env:
           BEFORE_SHA: ${{ github.event.before }}
-          SSH_DEPLOY_HOST: ${{ vars.SSH_DEPLOY_HOST }}
-          SSH_DEPLOY_USER: ${{ vars.SSH_DEPLOY_USER }}
-          SSH_DEPLOY_PORT: ${{ vars.SSH_DEPLOY_PORT }}
           SSH_DEPLOYMENT_KEY: ${{ secrets.SSH_DEPLOYMENT_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           : "${SSH_DEPLOYMENT_KEY:?Set the deployment key}"
-          : "${SSH_KNOWN_HOSTS:?Set the verified Hostinger host key}"
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
           eval "$(ssh-agent -s)"
           trap 'ssh-agent -k >/dev/null' EXIT
           ssh-add - <<< "$SSH_DEPLOYMENT_KEY"

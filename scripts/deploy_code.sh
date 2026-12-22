@@ -13,8 +13,10 @@ fi
 
 changed=$(git diff --name-only "$before" HEAD -- "${site_paths[@]}")
 if [[ -z "$changed" ]]; then
-  echo 'No website files changed.'
-  exit 0
+  if git diff --quiet "$before" HEAD -- .github/workflows/deploy.yml scripts/deploy_code.sh scripts/hostinger_known_hosts; then
+    echo 'No website or deployment files changed.'
+    exit 0
+  fi
 fi
 if git diff --quiet "$before" HEAD -- "${root_paths[@]}"; then
   site_paths=(uat/)
@@ -23,9 +25,9 @@ else
   echo 'Deploying all tracked website files.'
 fi
 
-: "${SSH_DEPLOY_HOST:?Set SSH_DEPLOY_HOST}"
-: "${SSH_DEPLOY_USER:?Set SSH_DEPLOY_USER}"
-: "${SSH_DEPLOY_PORT:?Set SSH_DEPLOY_PORT}"
+remote=u268882229@185.232.14.180
+port=65002
+known_hosts="$PWD/scripts/hostinger_known_hosts"
 
 build_dir=$(mktemp -d)
 trap 'rm -rf -- "$build_dir"' EXIT
@@ -67,5 +69,7 @@ REMOTE
 # SSH joins its arguments into a remote shell command.
 quoted_script=${remote_script//\'/\'\\\'\'}
 ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
-  -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -p "$SSH_DEPLOY_PORT" \
-  -- "$SSH_DEPLOY_USER@$SSH_DEPLOY_HOST" "bash -c '$quoted_script' bash '$checksum'" < "$build_dir/deploy.tar.gz"
+  -o HostKeyAlgorithms=ssh-ed25519 -o GlobalKnownHostsFile=/dev/null \
+  -o "UserKnownHostsFile=$known_hosts" \
+  -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -p "$port" \
+  -- "$remote" "bash -c '$quoted_script' bash '$checksum'" < "$build_dir/deploy.tar.gz"
