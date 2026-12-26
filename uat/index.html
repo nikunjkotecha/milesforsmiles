@@ -189,7 +189,7 @@ footer p{text-align:center;color:var(--muted);font-size:.83rem;margin:.4rem 0 0}
   background: linear-gradient(115deg, var(--sun), #fff4c2 64%);
 }
 .sponsor-identity .kicker { margin-top: 0; color: var(--ink); }
-#nivara-title { scroll-margin-top: 1rem; }
+main [id] { scroll-margin-top: 1rem; }
 .uat-sponsor h2 { margin: .7rem 0 0; }
 .uat-sponsor .nivara-logo { margin-bottom: 0; }
 .sponsor-copy { padding-inline-start: clamp(20px, 3vw, 32px); border-inline-start: 1px solid #dfb827; }
@@ -292,8 +292,8 @@ footer p{text-align:center;color:var(--muted);font-size:.83rem;margin:.4rem 0 0}
         </div>
       </article>
     </section>
-    <section class="community-causes" aria-labelledby="charities-title">
-      <h2 id="charities-title">Supporting our local community</h2>
+    <section class="community-causes" id="charities-title" aria-labelledby="charities-heading">
+      <h2 id="charities-heading">Supporting our local community</h2>
       <p>Miles for Smiles brings families together to support local organisations and community causes.</p>
       <article class="supporter-feature charity-feature">
         <div class="supporter-logo"><img src="umed-pariwar.png" width="150" height="110" alt="" loading="lazy" decoding="async"></div>
@@ -331,8 +331,8 @@ footer p{text-align:center;color:var(--muted);font-size:.83rem;margin:.4rem 0 0}
         </div>
       </article>
     </section>
-    <section aria-labelledby="running-partner-title">
-      <h2 id="running-partner-title">Our running partner</h2>
+    <section id="running-partner-title" aria-labelledby="running-partner-heading">
+      <h2 id="running-partner-heading">Our running partner</h2>
       <article class="supporter-feature community-feature running-partner">
         <div>
           <img class="profile-logo" src="runners-high.png" width="352" height="56" alt="Runner’s High" loading="lazy" decoding="async">
@@ -370,7 +370,7 @@ footer p{text-align:center;color:var(--muted);font-size:.83rem;margin:.4rem 0 0}
         </ul>
       </section>
     </section>
-    <section class="registration donation" aria-labelledby="donate-title">
+    <section class="registration donation" id="donate" aria-labelledby="donate-title">
       <div>
         <h2 id="donate-title">Support the cause</h2>
         <p>Can’t join us on the day, or want to give a little more? Donate any amount to support our local community.</p>
