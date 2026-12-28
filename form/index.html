@@ -55,7 +55,10 @@
 <section data-step="2" aria-labelledby="safety-title" hidden>
 <h2 id="safety-title" tabindex="-1">Emergency contact and consent</h2>
 <p>Choose someone who can be reached during the event.</p>
-<label class="check"><input type="checkbox" name="sameEmergencyContact"><span>Same as primary contact</span></label>
+<label class="media-permission">
+  <span>Same as primary contact</span>
+  <span class="media-choice"><input type="checkbox" role="switch" name="sameEmergencyContact"></span>
+</label>
 <p id="same-emergency-details" hidden></p>
 <div class="grid" id="separate-emergency-details">
 <label>Emergency contact name<input name="emergencyName" placeholder="FirstName LastName" maxlength="100" required></label>
