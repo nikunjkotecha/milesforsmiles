@@ -383,6 +383,7 @@ function deliverReceiptEmail(PDO $db, string $key, string $reference, array $con
     $proof = openssl_decrypt(substr($sealedProof, 28), CIPHER, $key, OPENSSL_RAW_DATA,
         substr($sealedProof, 0, 12), substr($sealedProof, 12, 16));
     if ($proof === false) throw new RuntimeException('Payment screenshot unreadable.');
+    $hasProof = $proof !== '';
 
     $contact = $submission['contact'];
     $consent = $submission['consent'];
@@ -443,7 +444,9 @@ function deliverReceiptEmail(PDO $db, string $key, string $reference, array $con
         ],
         'Payment' => [
             "Total submitted: ₹$amount",
-            'Payment screenshot: Attached to this email',
+            $hasProof
+                ? 'Payment screenshot: Attached to this email'
+                : 'Please reply to this email with a screenshot of your successful UPI payment so we can verify your payment and confirm your participation.',
             ...(($submission['upiReference'] ?? '') !== '' ? ['UPI transaction reference: ' . $submission['upiReference']] : []),
             'Registration fees are non-refundable if a participant cancels or doesn’t attend. If the organisers cancel the event, they’ll decide whether refunds will be offered based on the circumstances and inform all registered participants.',
         ],
@@ -459,11 +462,11 @@ function deliverReceiptEmail(PDO $db, string $key, string $reference, array $con
     $subject = $replacement ? 'Miles for Smiles payment screenshot updated' : 'Miles for Smiles registration received';
     sendMail($recipient, "$subject | $reference", implode("\n", $lines),
         $config['mailbox_id'], $config['mail_api_token'],
-        receiptHtml($greeting, $intro, $sections, $faqUrl, $help), [[
+        receiptHtml($greeting, $intro, $sections, $faqUrl, $help), $hasProof ? [[
             'filename' => "$reference-payment-screenshot.webp",
             'contentType' => 'image/webp',
             'content' => base64_encode($proof),
-        ]]);
+        ]] : []);
 }
 
 function tryReceiptEmail(PDO $db, string $key, string $recipient, array $config, string $requestId): void {
@@ -553,7 +556,7 @@ function replacePaymentProof(PDO $db, string $key, string $emailKey, string $rec
         if ($duplicate->fetchColumn()) throw new FormError('This screenshot has already been submitted for another registration.', 409);
         $changed = $row['proof_key'] !== $proofKey || ($submission['upiReference'] ?? '') !== $upiReference;
         if ($changed) {
-            if ($row['proof_key'] !== $proofKey) {
+            if ($row['proof_key'] !== $proofKey && !str_starts_with($row['proof_key'], 'missing:')) {
                 $remember = $db->prepare('INSERT OR IGNORE INTO replaced_payment_proofs (proof_key, reference) VALUES (?, ?)');
                 $remember->execute([$row['proof_key'], $reference]);
             }
@@ -766,8 +769,9 @@ try {
     }
     rate($db, 'register:email:' . $emailKey, 900, 15);
     $payload = registration($_POST, $recipient);
-    $proof = picture($_FILES['payment'] ?? []);
-    $proofKey = hash_hmac('sha256', $proof, $key);
+    $file = $_FILES['payment'] ?? ['error' => UPLOAD_ERR_NO_FILE];
+    $proof = $file['error'] === UPLOAD_ERR_NO_FILE ? '' : picture($file);
+    $proofKey = $proof === '' ? null : hash_hmac('sha256', $proof, $key);
     $count = count($payload['participants']);
     $amount = array_sum(array_column($payload['participants'], 'feeInr'));
     $encryptedPayload = encrypted(json_encode($payload, JSON_THROW_ON_ERROR), $key);
@@ -775,9 +779,11 @@ try {
     $db->exec('BEGIN IMMEDIATE');
     try {
         assertNewParticipants($payload['participants'], existingParticipants($db, $key, $emailKey));
-        $replaced = $db->prepare('SELECT 1 FROM replaced_payment_proofs WHERE proof_key = ?');
-        $replaced->execute([$proofKey]);
-        if ($replaced->fetchColumn()) throw new FormError('This payment screenshot has already been submitted.', 409);
+        if ($proofKey !== null) {
+            $replaced = $db->prepare('SELECT 1 FROM replaced_payment_proofs WHERE proof_key = ?');
+            $replaced->execute([$proofKey]);
+            if ($replaced->fetchColumn()) throw new FormError('This payment screenshot has already been submitted.', 409);
+        }
         $db->exec('INSERT INTO registration_sequence (id, last_number) VALUES (1, 1)
             ON CONFLICT(id) DO UPDATE SET last_number = last_number + 1');
         $number = (int) $db->query('SELECT last_number FROM registration_sequence WHERE id = 1')->fetchColumn();
@@ -793,7 +799,7 @@ try {
         $stmt->bindValue(5, $consentVersion);
         $stmt->bindValue(6, $encryptedPayload, PDO::PARAM_LOB);
         $stmt->bindValue(7, $encryptedProof, PDO::PARAM_LOB);
-        $stmt->bindValue(8, $proofKey);
+        $stmt->bindValue(8, $proofKey ?? 'missing:' . $reference);
         $stmt->bindValue(9, $emailKey);
         $stmt->execute();
         if ($stmt->rowCount() !== 1) throw new FormError('This payment screenshot has already been submitted.', 409);

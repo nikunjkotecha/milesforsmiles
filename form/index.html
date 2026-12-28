@@ -46,7 +46,7 @@
 <ul id="registered-members" class="participant-list"></ul>
 <div id="registered-payments"></div>
 <p id="replacement-result" role="status"></p>
-<p>Add only new participants below. Pay for those participants separately and upload the new payment screenshot. For other changes, email <a href="mailto:milesforsmiles@cnsptaamanora.org">milesforsmiles@cnsptaamanora.org</a>.</p>
+<p>Add only new participants below. Pay for those participants separately and attach the new payment screenshot if you can. For other changes, email <a href="mailto:milesforsmiles@cnsptaamanora.org">milesforsmiles@cnsptaamanora.org</a>.</p>
 </section>
 <p>Add each participant, including the primary contact if they’re joining. Each person can choose a different distance.</p>
 <ul id="participants" class="participant-list" aria-label="Added participants"></ul>
@@ -74,7 +74,7 @@
 <section data-step="3" aria-labelledby="payment-title" hidden>
 <h2 id="payment-title" tabindex="-1">UPI payment</h2>
 <div class="total"><span id="fee-detail"></span><strong id="total">₹0</strong></div>
-<p class="notice" id="payment-instructions" hidden>Scan the QR code from your UPI app, or copy the UPI ID and paste it into the app. Pay the exact total shown above, then upload a screenshot of the successful payment.</p>
+<p class="notice" id="payment-instructions" hidden>Scan the QR code from your UPI app, or copy the UPI ID and paste it into the app. Pay the exact total shown above, then attach a screenshot of the successful payment if you can.</p>
 <p>Registration fees are non-refundable if a participant cancels or doesn’t attend. If the organisers cancel the event, they’ll decide whether refunds will be offered based on the circumstances and inform all registered participants.</p>
 <div id="payment-live" hidden>
   <p id="payee"></p>
@@ -86,7 +86,7 @@
   <img id="qr" alt="UPI payment QR code" hidden>
 </div>
 <div id="payment-proof">
-  <label>Successful payment screenshot (required) <small>Choose or paste a JPG, PNG or WebP image, up to 4 MB. We share payment screenshots with an AI service to extract transaction details for payment reconciliation. Crop out unrelated account information.</small><input type="file" name="payment" accept="image/jpeg,image/png,image/webp" required></label>
+  <label>Successful payment screenshot (optional) <small>Choose or paste a JPG, PNG or WebP image, up to 4 MB. We share payment screenshots with an AI service to extract transaction details for payment reconciliation. Crop out unrelated account information. If you skip the upload, reply to your registration email with the screenshot so we can verify payment and confirm participation.</small><input type="file" name="payment" accept="image/jpeg,image/png,image/webp"></label>
   <button type="button" class="secondary" id="paste-payment" hidden>or Paste screenshot</button>
   <div id="paste-payment-status" role="status"></div>
 </div>
