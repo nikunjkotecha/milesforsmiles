@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Family registration | Miles for Smiles</title>
 <link rel="stylesheet" href="form.css?v=13">
-<script src="form.js?v=27" defer></script>
+<script src="form.js?v=28" defer></script>
 </head>
 <body>
 <header class="registration-header">
@@ -86,7 +86,7 @@
   <img id="qr" alt="UPI payment QR code" hidden>
 </div>
 <div id="payment-proof">
-  <label>Successful payment screenshot (optional) <small>Choose or paste a JPG, PNG or WebP image, up to 4 MB. We share payment screenshots with an AI service to extract transaction details for payment reconciliation. Crop out unrelated account information. If you skip the upload, reply to your registration email with the screenshot so we can verify payment and confirm participation.</small><input type="file" name="payment" accept="image/jpeg,image/png,image/webp"></label>
+  <label>Successful payment screenshot (optional) <small>Choose or paste a JPG, PNG or WebP image, up to 20 MB. We share payment screenshots with an AI service to extract transaction details for payment reconciliation. Crop out unrelated account information. If you skip the upload, reply to your registration email with the screenshot so we can verify payment and confirm participation.</small><input type="file" name="payment" accept="image/jpeg,image/png,image/webp"></label>
   <button type="button" class="secondary" id="paste-payment" hidden>or Paste screenshot</button>
   <div id="paste-payment-status" role="status"></div>
 </div>
@@ -152,7 +152,7 @@
 <h2 id="replacement-title">Replace payment screenshot</h2>
 <p>Registration <strong id="replacement-reference"></strong></p>
 <div id="replacement-proof">
-<label>Correct payment screenshot (required) <small>Choose or paste a JPG, PNG or WebP image, up to 4 MB.</small><input type="file" name="payment" accept="image/jpeg,image/png,image/webp" required></label>
+<label>Correct payment screenshot (required) <small>Choose or paste a JPG, PNG or WebP image, up to 20 MB.</small><input type="file" name="payment" accept="image/jpeg,image/png,image/webp" required></label>
 <button type="button" class="secondary" id="paste-replacement" hidden>or Paste screenshot</button>
 <div id="paste-replacement-status" role="status"></div>
 </div>

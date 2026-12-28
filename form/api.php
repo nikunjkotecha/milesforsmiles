@@ -8,7 +8,7 @@ const EARLY_YEARS_GRADES = ['nursery', 'lkg', 'ukg'];
 const SENDER = 'milesforsmiles@cnsptaamanora.org';
 const HOSTNAME = 'milesforsmiles.cnsptaamanora.org';
 const ORIGIN = 'https://' . HOSTNAME;
-const MAX_UPLOAD = 4194304;
+const MAX_UPLOAD = 20 * 1024 * 1024;
 const KEY_LENGTH = 32;
 const CIPHER = 'aes-256-gcm';
 
@@ -500,10 +500,10 @@ function resendStoredReceipt(string $reference, ?string $expectedRecipient = nul
 function picture(array $file): string {
     if (($file['error'] ?? null) !== UPLOAD_ERR_OK || !is_string($file['tmp_name'] ?? null) ||
         !is_uploaded_file($file['tmp_name']) || ($file['size'] ?? 0) > MAX_UPLOAD) {
-        throw new FormError('Upload a successful payment screenshot, up to 4 MB.');
+        throw new FormError('Upload a successful payment screenshot, up to 20 MB.');
     }
     $data = file_get_contents($file['tmp_name'], false, null, 0, MAX_UPLOAD + 1);
-    if (!is_string($data) || strlen($data) > MAX_UPLOAD) throw new FormError('Choose an image up to 4 MB.');
+    if (!is_string($data) || strlen($data) > MAX_UPLOAD) throw new FormError('Choose an image up to 20 MB.');
     $size = @getimagesizefromstring($data);
     $mime = (new finfo(FILEINFO_MIME_TYPE))->buffer($data);
     if (!$size || $size['mime'] !== $mime || !in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true) ||
@@ -695,7 +695,7 @@ try {
         }
         respond($status);
     }
-    if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 5 * 1024 * 1024) throw new FormError('The upload is too large.', 413);
+    if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_UPLOAD + 1024 * 1024) throw new FormError('The upload is too large.', 413);
     if (!hash_equals($_SESSION['csrf'], field($_POST, 'csrf', 64))) throw new FormError('Reload the page and try again.', 403);
     $action = choice($_POST, 'action', ['challenge','send','verify','register','receipt','replaceProof','saveDraft','loadDraft','clearDraft']);
     $event = $action;

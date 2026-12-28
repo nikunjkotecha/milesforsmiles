@@ -659,6 +659,8 @@ function showSubmittedAnswers(body) {
   get('submitted-sections').replaceChildren(...sections);
 }
 
+const maxScreenshotBytes = 20 * 1024 * 1024;
+
 const screenshotTypes = new Map([
   ['image/jpeg', 'jpg'],
   ['image/png', 'png'],
@@ -671,8 +673,8 @@ function attachPaymentScreenshot(image, paymentInput, pasteStatus) {
     pasteStatus.textContent = 'Paste a JPG, PNG or WebP screenshot.';
     return;
   }
-  if (image.size > 4 * 1024 * 1024) {
-    pasteStatus.textContent = 'Choose a screenshot no larger than 4 MB.';
+  if (image.size > maxScreenshotBytes) {
+    pasteStatus.textContent = 'Choose a screenshot no larger than 20 MB.';
     return;
   }
   const transfer = new DataTransfer();
@@ -728,8 +730,8 @@ replacementForm?.addEventListener('submit', async event => {
   const cancel = get('cancel-replacement');
   const body = new FormData(replacementForm);
   const reference = get('replacement-reference').textContent;
-  if (body.get('payment').size > 4 * 1024 * 1024) {
-    error.textContent = 'Choose a screenshot no larger than 4 MB.';
+  if (body.get('payment').size > maxScreenshotBytes) {
+    error.textContent = 'Choose a screenshot no larger than 20 MB.';
     error.hidden = false;
     return;
   }
@@ -764,8 +766,8 @@ form.addEventListener('submit', async event => {
   body.set('media', form.elements.media.checked ? 'yes' : 'no');
   body.set('participants', JSON.stringify(members));
   body.set('draftId', draftId);
-  if (body.get('payment').size > 4 * 1024 * 1024) {
-    showError('Choose a screenshot no larger than 4 MB.');
+  if (body.get('payment').size > maxScreenshotBytes) {
+    showError('Choose a screenshot no larger than 20 MB.');
     return;
   }
   pending = true;
