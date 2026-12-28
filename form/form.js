@@ -142,7 +142,7 @@ async function call(action, data = {}, keepalive = false) {
   return result;
 }
 
-const draftFields = ['contactName','phone','email','adultConfirmed','emergencyName','relationship',
+const draftFields = ['contactName','phone','email','adultConfirmed','sameEmergencyContact','emergencyName','relationship',
   'emergencyPhone','upiReference','participation','waiver','firstAid','media','terms'];
 let draftId = '';
 let draftTimer;
@@ -202,6 +202,7 @@ async function restoreDraft() {
       if (el.type === 'checkbox') el.checked = draft.fields[name] === true;
       else el.value = draft.fields[name] ?? '';
     }
+    syncEmergencyContact();
     members.splice(0, members.length, ...draft.members);
     if (emailVerified) {
       verified = email();
@@ -222,7 +223,18 @@ async function restoreDraft() {
   }
 }
 
+function syncEmergencyContact() {
+  const same = form.elements.sameEmergencyContact.checked;
+  const separate = get('separate-emergency-details');
+  const copied = get('same-emergency-details');
+  separate.hidden = same;
+  for (const input of separate.querySelectorAll('input')) input.disabled = same;
+  copied.hidden = !same;
+  copied.textContent = same ? [form.elements.contactName.value.trim(), form.elements.phone.value.trim()].filter(Boolean).join(' · ') : '';
+}
+
 form.addEventListener('input', event => {
+  if (['sameEmergencyContact', 'contactName', 'phone'].includes(event.target.name)) syncEmergencyContact();
   if (draftFields.includes(event.target.name)) queueDraft();
 });
 window.addEventListener('pagehide', () => {
@@ -450,7 +462,11 @@ function validStep() {
     if (field.id === 'code') continue;
     if (field.type === 'tel') {
       const digits = field.value.replace(/[ ().-]/g, '');
-      field.setCustomValidity(field.value && !/^\+?[0-9]{7,15}$/.test(digits) ? 'Enter a valid phone number.' : '');
+      const primary = field.name === 'phone';
+      const valid = primary ? /^(?:\+91)?[0-9]{10}$/.test(digits) : /^\+?[0-9]{7,15}$/.test(digits);
+      field.setCustomValidity(field.value && !valid
+        ? (primary ? 'Enter a 10-digit mobile number, with or without +91.' : 'Enter a valid phone number.')
+        : '');
     }
     if (field.required && field.type === 'text' && !field.value.trim()) field.value = '';
     if (!field.reportValidity()) return false;
@@ -763,6 +779,10 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!settings.open || pending || step !== sections.length - 1 || !validStep()) return;
   const body = new FormData(form);
+  if (form.elements.sameEmergencyContact.checked) {
+    body.set('emergencyName', form.elements.contactName.value.trim());
+    body.set('emergencyPhone', form.elements.phone.value.trim());
+  }
   body.set('media', form.elements.media.checked ? 'yes' : 'no');
   body.set('participants', JSON.stringify(members));
   body.set('draftId', draftId);
@@ -798,6 +818,7 @@ form.addEventListener('submit', async event => {
   }
 });
 
+syncEmergencyContact();
 refreshParticipants();
 showStep(false);
 fetch('api.php', { cache: 'no-store' }).then(response => {

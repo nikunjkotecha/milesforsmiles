@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Family registration | Miles for Smiles</title>
 <link rel="stylesheet" href="form.css?v=13">
-<script src="form.js?v=28" defer></script>
+<script src="form.js?v=29" defer></script>
 </head>
 <body>
 <header class="registration-header">
@@ -29,7 +29,7 @@
 <h2 id="contact-title" tabindex="-1">Primary contact</h2>
 <div class="grid">
 <label>Full name<input name="contactName" placeholder="FirstName LastName" autocomplete="name" maxlength="100" required></label>
-<label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+<label>Mobile number <small>We use your mobile number only for event-day updates and payment queries. We never share it with sponsors or use it for marketing. Enter 10 digits, with or without +91.</small><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
 <label>Email address<input name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" required></label>
 </div>
 <label class="check"><input type="checkbox" name="adultConfirmed" required><span>I confirm I’m 18 or older.</span></label>
@@ -54,10 +54,12 @@
 </section>
 <section data-step="2" aria-labelledby="safety-title" hidden>
 <h2 id="safety-title" tabindex="-1">Emergency contact and consent</h2>
-<p>Choose someone other than the primary contact who can be reached during the event.</p>
-<div class="grid">
+<p>Choose someone who can be reached during the event.</p>
+<label class="check"><input type="checkbox" name="sameEmergencyContact"><span>Same as primary contact</span></label>
+<p id="same-emergency-details" hidden></p>
+<div class="grid" id="separate-emergency-details">
 <label>Emergency contact name<input name="emergencyName" placeholder="FirstName LastName" maxlength="100" required></label>
-<label>Relationship to the family<input name="relationship" maxlength="60" required></label>
+<label>Relationship to the family (optional)<input name="relationship" maxlength="60"></label>
 <label>Emergency contact phone<input name="emergencyPhone" type="tel" inputmode="tel" maxlength="20" required></label>
 </div>
 <fieldset>

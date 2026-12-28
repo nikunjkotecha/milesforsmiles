@@ -247,7 +247,7 @@ function registrationDraft(string $action, string $key, PDO $db): never {
     foreach (['contactName'=>300,'phone'=>40,'email'=>254,'emergencyName'=>300,'relationship'=>180,'emergencyPhone'=>40,'upiReference'=>80] as $name => $limit) {
         $fields[$name] = field($input['fields'], $name, $limit, false);
     }
-    foreach (['adultConfirmed','participation','waiver','firstAid','media','terms'] as $name) {
+    foreach (['adultConfirmed','sameEmergencyContact','participation','waiver','firstAid','media','terms'] as $name) {
         $fields[$name] = ($input['fields'][$name] ?? false) === true;
     }
     $members = [];
@@ -614,11 +614,16 @@ function registration(array $input, string $email): array {
             'health' => field($member, 'health', 1500, false),
         ];
     }
-    $primaryPhone = phone($input, 'phone');
-    $emergencyPhone = phone($input, 'emergencyPhone');
+    $primaryName = field($input, 'contactName', 300);
+    $primaryPhone = preg_replace('/[ ().-]/', '', field($input, 'phone', 40));
+    if (!preg_match('/^(?:\+91)?[0-9]{10}$/D', $primaryPhone)) {
+        throw new FormError('Enter a 10-digit mobile number, with or without +91.');
+    }
+    $sameEmergencyContact = ($input['sameEmergencyContact'] ?? null) === 'on';
+    $emergencyPhone = $sameEmergencyContact ? $primaryPhone : phone($input, 'emergencyPhone');
     $comparable = static fn(string $p): string => preg_replace('/^(?:\+?91)(?=[0-9]{10}$)/', '', $p);
-    if ($comparable($primaryPhone) === $comparable($emergencyPhone)) {
-        throw new FormError('Use a different phone number for your emergency contact.');
+    if (!$sameEmergencyContact && $comparable($primaryPhone) === $comparable($emergencyPhone)) {
+        throw new FormError('Select Same as primary contact, or enter a different emergency phone number.');
     }
     $adultDistances = array_column(array_filter($participants,
         static fn(array $member): bool => $member['participantType'] === 'adult'), 'distanceKm');
@@ -637,11 +642,11 @@ function registration(array $input, string $email): array {
     }
     return [
         'upiReference' => $upiReference,
-        'contact' => ['name' => field($input, 'contactName', 300), 'adultConfirmed' => true,
+        'contact' => ['name' => $primaryName, 'adultConfirmed' => true,
             'email' => $email, 'phone' => $primaryPhone],
         'participants' => $participants,
-        'emergency' => ['name' => field($input, 'emergencyName', 300),
-            'relationship' => field($input, 'relationship', 180), 'phone' => $emergencyPhone],
+        'emergency' => ['name' => $sameEmergencyContact ? $primaryName : field($input, 'emergencyName', 300),
+            'relationship' => $sameEmergencyContact ? '' : field($input, 'relationship', 180, false), 'phone' => $emergencyPhone],
         'health' => field($input, 'health', 4500, false),
         'consent' => ['participation' => true, 'waiver' => true, 'firstAid' => true, 'terms' => true,
             'media' => choice($input, 'media', ['yes', 'no']) === 'yes'],
