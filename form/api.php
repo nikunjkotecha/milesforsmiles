@@ -617,7 +617,7 @@ function registration(array $input, string $email): array {
     $primaryName = field($input, 'contactName', 300);
     $primaryPhone = preg_replace('/[ ().-]/', '', field($input, 'phone', 40));
     if (!preg_match('/^(?:\+91)?[0-9]{10}$/D', $primaryPhone)) {
-        throw new FormError('Enter a 10-digit mobile number, with or without +91.');
+        throw new FormError('Enter a 10-digit mobile number, for example 98765 43210.');
     }
     $sameEmergencyContact = ($input['sameEmergencyContact'] ?? null) === 'on';
     $emergencyPhone = $sameEmergencyContact ? $primaryPhone : phone($input, 'emergencyPhone');

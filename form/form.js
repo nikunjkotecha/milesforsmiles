@@ -477,7 +477,7 @@ function validStep() {
       const primary = field.name === 'phone';
       const valid = primary ? /^(?:\+91)?[0-9]{10}$/.test(digits) : /^\+?[0-9]{7,15}$/.test(digits);
       field.setCustomValidity(field.value && !valid
-        ? (primary ? 'Enter a 10-digit mobile number, with or without +91.' : 'Enter a valid phone number.')
+        ? (primary ? 'Enter a 10-digit mobile number, for example 98765 43210.' : 'Enter a valid phone number.')
         : '');
     }
     if (field.required && field.type === 'text' && !field.value.trim()) field.value = '';
