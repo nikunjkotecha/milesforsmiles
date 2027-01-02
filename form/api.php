@@ -641,7 +641,7 @@ function registration(array $input, string $email): array {
         throw new FormError('Enter the UPI reference shown in your app or leave it blank.');
     }
     $referralChoice = field($input, 'referralChoice', 80, false);
-    if (!in_array($referralChoice, ['', 'School WhatsApp group', 'Runner’s High', 'Nivara Medical Centre', 'Friend', 'Other'], true)) {
+    if (!in_array($referralChoice, ['', 'CNS email / WhatsApp', 'School WhatsApp group', 'Runner’s High', 'Nivara Medical Centre', 'Friend', 'Other'], true)) {
         throw new FormError('Choose a referral option or leave it blank.');
     }
     $referralSource = in_array($referralChoice, ['', 'Other'], true)

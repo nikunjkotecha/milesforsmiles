@@ -200,6 +200,7 @@ async function restoreDraft() {
     for (const name of draftFields) {
       const el = form.elements[name];
       if (el.type === 'checkbox') el.checked = draft.fields[name] === true;
+      else if (name === 'referralChoice' && draft.fields[name] === 'School WhatsApp group') el.value = 'CNS email / WhatsApp';
       else el.value = draft.fields[name] ?? '';
     }
     if (!Object.hasOwn(draft.fields, 'referralChoice') && draft.fields.referralSource) {
