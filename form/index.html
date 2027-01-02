@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Family registration | Miles for Smiles</title>
-<link rel="stylesheet" href="form.css?v=15">
+<link rel="stylesheet" href="form.css?v=16">
 <script src="form.js?v=32" defer></script>
 </head>
 <body>
@@ -27,19 +27,14 @@
 <form id="registration" method="post" enctype="multipart/form-data" action="api.php">
 <section data-step="0" aria-labelledby="contact-title">
 <h2 id="contact-title" tabindex="-1">Primary contact</h2>
-<div class="grid">
+<div class="grid primary-contact-grid">
 <label>Full name<input name="contactName" placeholder="FirstName LastName" autocomplete="name" maxlength="100" required></label>
+<label>Email address<input name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" required></label>
+<label class="check adult-confirmation"><input type="checkbox" name="adultConfirmed" required><span>I confirm I’m 18 or older.</span></label>
 <div class="mobile-number-field">
 <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="mobile-number-help"></label>
 <small id="mobile-number-help">We use your mobile number only for event-day updates and payment queries. We never share it with sponsors or use it for marketing. Enter 10 digits, with or without +91.</small>
 </div>
-<label>Email address<input name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" required></label>
-</div>
-<label class="check"><input type="checkbox" name="adultConfirmed" required><span>I confirm I’m 18 or older.</span></label>
-<div id="bot-check" hidden><div id="turnstile"></div><p id="turnstile-status" role="status"></p><button type="button" id="turnstile-retry" class="secondary" hidden>Retry security check</button></div>
-<div id="verification">
-<div id="code-fields" hidden><label>Email verification code<input id="code" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><button type="button" id="send" class="secondary">Resend code</button></div>
-<p id="otp-status" role="status"></p>
 </div>
 <fieldset>
 <legend>How did you hear about Miles for Smiles? (optional)</legend>
@@ -50,6 +45,11 @@
 <label class="check"><input type="radio" name="referralChoice" value="Other"><span>Other</span></label>
 <label id="referral-other" hidden>Please specify (optional)<input name="referralSource" type="text" maxlength="100" disabled></label>
 </fieldset>
+<div id="bot-check" hidden><div id="turnstile"></div><p id="turnstile-status" role="status"></p><button type="button" id="turnstile-retry" class="secondary" hidden>Retry security check</button></div>
+<div id="verification">
+<div id="code-fields" hidden><label>Email verification code<input id="code" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><button type="button" id="send" class="secondary">Resend code</button></div>
+<p id="otp-status" role="status"></p>
+</div>
 </section>
 <section data-step="1" aria-labelledby="participants-title" hidden>
 <h2 id="participants-title" tabindex="-1">Who is taking part?</h2>

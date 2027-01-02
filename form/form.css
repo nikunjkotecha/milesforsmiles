@@ -21,6 +21,13 @@ li[aria-current=step]{border-color:#67409b}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
 label{display:block;font-weight:650;margin:.65rem 0}
 small{display:block;color:var(--muted);font-weight:400}
+.primary-contact-grid > label:not(.adult-confirmation){grid-column:1}
+.mobile-number-field{grid-column:1/-1}
+@media(min-width:561px){
+  .primary-contact-grid .adult-confirmation{align-self:end;align-items:center;min-height:2.85rem}
+  .primary-contact-grid .adult-confirmation input{margin:0}
+  .mobile-number-field input{max-width:20rem}
+}
 .mobile-number-field label{margin-bottom:.3rem}
 .mobile-number-field small{margin-bottom:.65rem}
 input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;background:#fff;border:1px solid #8796a6;border-radius:8px;color:inherit;font:inherit;padding:.58rem .65rem;min-height:44px;margin-top:.25rem}
