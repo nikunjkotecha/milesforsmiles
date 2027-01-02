@@ -142,7 +142,7 @@ async function call(action, data = {}, keepalive = false) {
   return result;
 }
 
-const draftFields = ['contactName','phone','email','adultConfirmed','sameEmergencyContact','emergencyName','relationship',
+const draftFields = ['contactName','phone','email','referralSource','adultConfirmed','sameEmergencyContact','emergencyName','relationship',
   'emergencyPhone','upiReference','participation','waiver','firstAid','media','terms'];
 let draftId = '';
 let draftTimer;
