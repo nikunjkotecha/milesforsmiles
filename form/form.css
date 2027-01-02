@@ -21,8 +21,8 @@ li[aria-current=step]{border-color:#67409b}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
 label{display:block;font-weight:650;margin:.65rem 0}
 small{display:block;color:var(--muted);font-weight:400}
-input:not([type=checkbox]),select,textarea{display:block;width:100%;background:#fff;border:1px solid #8796a6;border-radius:8px;color:inherit;font:inherit;padding:.58rem .65rem;min-height:44px;margin-top:.25rem}
-input:not([type=checkbox]):not([type=file]),select{height:2.85rem;min-width:0}
+input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;background:#fff;border:1px solid #8796a6;border-radius:8px;color:inherit;font:inherit;padding:.58rem .65rem;min-height:44px;margin-top:.25rem}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select{height:2.85rem;min-width:0}
 select{
   appearance:none;
   -webkit-appearance:none;

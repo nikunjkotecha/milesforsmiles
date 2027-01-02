@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Family registration | Miles for Smiles</title>
-<link rel="stylesheet" href="form.css?v=13">
-<script src="form.js?v=30" defer></script>
+<link rel="stylesheet" href="form.css?v=14">
+<script src="form.js?v=31" defer></script>
 </head>
 <body>
 <header class="registration-header">
@@ -38,7 +38,15 @@
 <div id="code-fields" hidden><label>Email verification code<input id="code" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><button type="button" id="send" class="secondary">Resend code</button></div>
 <p id="otp-status" role="status"></p>
 </div>
-<label>How did you hear about Miles for Smiles? (optional)<small>For example, a school WhatsApp group, Runner’s High, Nivara Medical Centre, or a friend.</small><input name="referralSource" type="text" maxlength="100"></label>
+<fieldset>
+<legend>How did you hear about Miles for Smiles? (optional)</legend>
+<label class="check"><input type="radio" name="referralChoice" value="School WhatsApp group"><span>School WhatsApp group</span></label>
+<label class="check"><input type="radio" name="referralChoice" value="Runner’s High"><span>Runner’s High</span></label>
+<label class="check"><input type="radio" name="referralChoice" value="Nivara Medical Centre"><span>Nivara Medical Centre</span></label>
+<label class="check"><input type="radio" name="referralChoice" value="Friend"><span>Friend</span></label>
+<label class="check"><input type="radio" name="referralChoice" value="Other"><span>Other</span></label>
+<label id="referral-other" hidden>Please specify (optional)<input name="referralSource" type="text" maxlength="100" disabled></label>
+</fieldset>
 </section>
 <section data-step="1" aria-labelledby="participants-title" hidden>
 <h2 id="participants-title" tabindex="-1">Who is taking part?</h2>

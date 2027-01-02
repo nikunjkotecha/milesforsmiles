@@ -142,7 +142,7 @@ async function call(action, data = {}, keepalive = false) {
   return result;
 }
 
-const draftFields = ['contactName','phone','email','referralSource','adultConfirmed','sameEmergencyContact','emergencyName','relationship',
+const draftFields = ['contactName','phone','email','referralChoice','referralSource','adultConfirmed','sameEmergencyContact','emergencyName','relationship',
   'emergencyPhone','upiReference','participation','waiver','firstAid','media','terms'];
 let draftId = '';
 let draftTimer;
@@ -202,6 +202,10 @@ async function restoreDraft() {
       if (el.type === 'checkbox') el.checked = draft.fields[name] === true;
       else el.value = draft.fields[name] ?? '';
     }
+    if (!Object.hasOwn(draft.fields, 'referralChoice') && draft.fields.referralSource) {
+      form.elements.referralChoice.value = 'Other';
+    }
+    syncReferralChoice();
     syncEmergencyContact();
     members.splice(0, members.length, ...draft.members);
     if (emailVerified) {
@@ -233,7 +237,14 @@ function syncEmergencyContact() {
   copied.textContent = same ? [form.elements.contactName.value.trim(), form.elements.phone.value.trim()].filter(Boolean).join(' · ') : '';
 }
 
+function syncReferralChoice() {
+  const other = form.elements.referralChoice.value === 'Other';
+  get('referral-other').hidden = !other;
+  form.elements.referralSource.disabled = !other;
+}
+
 form.addEventListener('input', event => {
+  if (event.target.name === 'referralChoice') syncReferralChoice();
   if (['sameEmergencyContact', 'contactName', 'phone'].includes(event.target.name)) syncEmergencyContact();
   if (draftFields.includes(event.target.name)) queueDraft();
 });
@@ -818,6 +829,7 @@ form.addEventListener('submit', async event => {
   }
 });
 
+syncReferralChoice();
 syncEmergencyContact();
 refreshParticipants();
 showStep(false);

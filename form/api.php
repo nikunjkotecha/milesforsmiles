@@ -244,7 +244,7 @@ function registrationDraft(string $action, string $key, PDO $db): never {
         !is_int($input['revision'] ?? null)) throw new FormError('Invalid draft data.');
     if (($drafts[$id]['revision'] ?? 0) >= $input['revision']) respond(['saved' => true]);
     $fields = [];
-    foreach (['contactName'=>300,'phone'=>40,'email'=>254,'referralSource'=>400,'emergencyName'=>300,'relationship'=>180,'emergencyPhone'=>40,'upiReference'=>80] as $name => $limit) {
+    foreach (['contactName'=>300,'phone'=>40,'email'=>254,'referralChoice'=>80,'referralSource'=>400,'emergencyName'=>300,'relationship'=>180,'emergencyPhone'=>40,'upiReference'=>80] as $name => $limit) {
         $fields[$name] = field($input['fields'], $name, $limit, false);
     }
     foreach (['adultConfirmed','sameEmergencyContact','participation','waiver','firstAid','media','terms'] as $name) {
@@ -640,7 +640,14 @@ function registration(array $input, string $email): array {
     if ($upiReference !== '' && !preg_match('/^[A-Za-z0-9][A-Za-z0-9 ._\/-]*$/D', $upiReference)) {
         throw new FormError('Enter the UPI reference shown in your app or leave it blank.');
     }
-    $referralSource = field($input, 'referralSource', 400, false);
+    $referralChoice = field($input, 'referralChoice', 80, false);
+    if (!in_array($referralChoice, ['', 'School WhatsApp group', 'Runner’s High', 'Nivara Medical Centre', 'Friend', 'Other'], true)) {
+        throw new FormError('Choose a referral option or leave it blank.');
+    }
+    $referralSource = in_array($referralChoice, ['', 'Other'], true)
+        ? field($input, 'referralSource', 400, false)
+        : $referralChoice;
+    if ($referralChoice === 'Other' && $referralSource === '') $referralSource = 'Other';
     if (!preg_match('/^.{0,100}$/uD', $referralSource)) {
         throw new FormError('Keep the referral answer to 100 characters.');
     }
