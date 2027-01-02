@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Family registration | Miles for Smiles</title>
-<link rel="stylesheet" href="form.css?v=14">
+<link rel="stylesheet" href="form.css?v=15">
 <script src="form.js?v=32" defer></script>
 </head>
 <body>
@@ -29,7 +29,10 @@
 <h2 id="contact-title" tabindex="-1">Primary contact</h2>
 <div class="grid">
 <label>Full name<input name="contactName" placeholder="FirstName LastName" autocomplete="name" maxlength="100" required></label>
-<label>Mobile number <small>We use your mobile number only for event-day updates and payment queries. We never share it with sponsors or use it for marketing. Enter 10 digits, with or without +91.</small><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+<div class="mobile-number-field">
+<label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="mobile-number-help"></label>
+<small id="mobile-number-help">We use your mobile number only for event-day updates and payment queries. We never share it with sponsors or use it for marketing. Enter 10 digits, with or without +91.</small>
+</div>
 <label>Email address<input name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" maxlength="254" required></label>
 </div>
 <label class="check"><input type="checkbox" name="adultConfirmed" required><span>I confirm I’m 18 or older.</span></label>
